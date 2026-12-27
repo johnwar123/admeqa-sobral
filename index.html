@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMEQA | Assembleia de Deus Ministério Eu Quero Almas — Sobral/CE</title>
+<meta name="description" content="Assembleia de Deus Ministério Eu Quero Almas (ADMEQA) em Sobral-CE. Um lugar para recomeçar. Cultos: Quarta 19h, Sexta 19h e Domingo 18h.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --azul: #0a1e3a;
+    --azul-escuro: #05101f;
+    --ouro: #c9a227;
+    --branco: #ffffff;
+    --cinza-claro: #f4f6f8;
+    --texto: #162331;
+    --texto-suave: #5b6b80;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--texto);
+    background: var(--branco);
+    line-height: 1.6;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* Navegação */
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(15, 42, 82, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--branco);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--ouro); }
+  .nav-links { display: flex; gap: 30px; align-items: center; }
+  .nav-links a {
+    color: var(--branco);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ouro); }
+  .menu-btn { display: none; background: none; border: none; color: var(--branco); font-size: 1.5rem; cursor: pointer; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul) 100%);
+    color: var(--branco);
+    padding: 90px 20px;
+    text-align: center;
+  }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; margin-bottom: 16px; line-height: 1.2; }
+  .hero p { font-size: clamp(1rem, 2.5vw, 1.4rem); margin-bottom: 24px; opacity: 0.95; }
+  .cta {
+    display: inline-block;
+    background: var(--ouro);
+    color: var(--azul-escuro);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4); }
+
+  /* Horários */
+  .section { padding: 70px 20px; }
+  .section.bg-claro { background: var(--cinza-claro); }
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    color: var(--azul);
+    margin-bottom: 10px;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: var(--texto-suave);
+    margin-bottom: 40px;
+    font-size: 1.05rem;
+  }
+  .horarios {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .dia {
+    background: var(--branco);
+    border: 1px solid #e5e7eb;
+    border-left: 5px solid var(--ouro);
+    border-radius: 12px;
+    padding: 20px 28px;
+    min-width: 200px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: transform 0.2s;
+  }
+  .dia:hover { transform: translateY(-3px); }
+  .dia strong { display: block; font-size: 1.4rem; color: var(--azul); margin-bottom: 4px; }
+  .dia span { color: var(--texto-suave); font-size: 0.95rem; }
+
+  /* Endereços */
+  .enderecos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .endereco {
+    background: var(--branco);
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .endereco h3 { color: var(--azul); margin-bottom: 10px; font-size: 1.15rem; }
+  .endereco p { color: var(--texto-suave); font-size: 0.95rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .endereco p::before { content: ''; width: 6px; height: 6px; background: var(--ouro); border-radius: 50%; }
+
+  /* WhatsApp flutuante */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+  }
+  .whatsapp-float a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25d366;
+    color: var(--branco);
+    padding: 14px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .whatsapp-float a:hover { background: #1ebe57; transform: translateY(-2px); }
+  .whatsapp-float svg { width: 24px; height: 24px; fill: var(--branco); }
+
+  /* Rodapé */
+  footer {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    padding: 50px 20px 30px;
+    text-align: center;
+  }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto 40px; }
+  .footer-col h4 { color: var(--ouro); margin-bottom: 16px; font-size: 1.1rem; }
+  .footer-col p, .footer-col li { color: #cbd5e1; font-size: 0.95rem; line-height: 1.8; }
+  .footer-col ul { list-style: none; }
+  .copyright { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px; font-size: 0.85rem; color: #94a3b8; }
+
+  @media (max-width: 768px) {
+    .menu-btn { display: block; }
+    .nav-links { position: absolute; top: 70px; left: 0; right: 0; background: var(--azul-escuro); flex-direction: column; padding: 20px; gap: 12px; display: none; border-bottom: 1px solid rgba(212,175,55,0.2); }
+    .nav-links.open { display: flex; }
+    .nav-links a { color: var(--branco); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">ADMEQA<span>.</span></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">&#9776;</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#horarios">Cultos</a>
+      <a href="#enderecos">Endereços</a>
+      <a href="https://wa.me/5588994525675" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <h1>Assembleia de Deus<br>Ministério Eu Quero Almas</h1>
+    <p><strong>Sobral-CE</strong> &middot; <em>Um lugar para recomeçar</em></p>
+    <a href="https://wa.me/5588994525675" target="_blank" rel="noopener" class="cta">Falar pelo WhatsApp</a>
+  </div>
+</section>
+
+<section class="section bg-claro" id="horarios">
+  <div class="container">
+    <h2 class="section-title">Horários dos Cultos</h2>
+    <p class="section-subtitle">Venha como você é. Há um lugar para você recomeçar.</p>
+    <div class="horarios">
+      <div class="dia"><strong>Quarta-feira</strong><span>19h &middot; Oração e Palavra</span></div>
+      <div class="dia"><strong>Sexta-feira</strong><span>19h &middot; Culto de Edificação</span></div>
+      <div class="dia"><strong>Domingo</strong><span>18h &middot; Culto Principal</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="enderecos">
+  <div class="container">
+    <h2 class="section-title">Nossos Endereços em Sobral/CE</h2>
+    <p class="section-subtitle">Escolha o endereço mais perto de você.</p>
+    <div class="enderecos">
+      <div class="endereco">
+        <h3>Sede / Unidade Sumaré</h3>
+        <p>Rua Clevelândio Ribeiro Vasconcelos, 124</p>
+        <p>Sumaré / Santa Casa (por trás do Extintor)</p>
+        <p>Sobral-CE</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Clevel%C3%A2ndio+Ribeiro+Vasconcelos+124+Sumar%C3%A9+Sobral+CE" target="_blank" rel="noopener" class="btn-maps">Abrir no Google Maps</a>
+      </div>
+      <div class="endereco">
+        <h3>Congregação Sumaré II</h3>
+        <p>Rua Maria Isabel de Freitas, 91</p>
+        <p>Sumaré</p>
+        <p>Sobral-CE</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Maria+Isabel+de+Freitas+91+Sumar%C3%A9+Sobral+CE" target="_blank" rel="noopener" class="btn-maps">Abrir no Google Maps</a>
+      </div>
+      <div class="endereco">
+        <h3>Congregação Gerardo Cristino</h3>
+        <p>Rua São Jorge, 1059</p>
+        <p>Gerardo Cristino</p>
+        <p>Sobral-CE</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+S%C3%A3o+Jorge+1059+Gerardo+Cristino+Sobral+CE" target="_blank" rel="noopener" class="btn-maps">Abrir no Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h4>ADMEQA</h4>
+      <p>Assembleia de Deus Ministério Eu Quero Almas<br>Sobral-CE</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <p>WhatsApp: <a href="https://wa.me/5588994525675" target="_blank" rel="noopener" style="color:#d4af37;">(88) 99452-5675</a></p>
+    </div>
+    <div class="footer-col">
+      <h4>Redes</h4>
+      <p>Siga e compartilhe a palavra.</p>
+    </div>
+  </div>
+  <div class="container copyright">
+    &copy; 2026 ADMEQA — Assembleia de Deus Ministério Eu Quero Almas. Todos os direitos reservados.
+  </div>
+</footer>
+
+<a href="https://wa.me/5588994525675" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Falar pelo WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M1 21.678l3.788-3.787 8.438 1.486-1.486-8.438 3.786-3.787L22 4.807 4.807 22zM20.078 2.12c-1.13-1.131-2.951-1.13-4.08 0-.244.243-.456.561-.623.868a4.17 4.17 0 0 0-.525 1.842c-.024.095-.013.196-.004.293l.001.012.011.165c.006.129.024.253.062.373.057.178.146.338.272.465.125.126.285.216.464.272.12.038.244.051.373.062l.165.011.012.001c.097.009.198.02.293-.004a4.16 4.16 0 0 0 1.842-.525c.307-.168.624-.38.867-.623 1.13-1.13 1.13-2.95 0-4.08zm-6.117 14.207a7.2 7.2 0 0 1-1.451.184c-3.456 0-6.63-2.475-7.405-5.877-.769-3.355.874-6.787 4.276-8.751 3.43-1.977 7.797-.38 9.765 3.086.225.394.492.755.82 1.055l.122.112c.418.384.691.912.719 1.502.029.598-.175 1.18-.582 1.646-.843.964-2.36 2.177-4.506 3.309-1.418.743-2.955 1.042-4.397 1.042-.657-.001-1.314-.16-1.951-.475zm12.064-.109c-.083.272-.226.516-.419.71-.283.283-.67.39-1.058.39-.388 0-.774-.108-1.057-.39l-.265-.264c-.525-.525-.788-1.292-.659-2.072.129-.78.393-1.619.863-2.357 1.028-1.6 2.237-3.506 3.769-4.695 1.607-1.248 3.342-1.212 4.823-.118 1.479 1.093 2.67 3.003 2.949 4.854.279 1.853-.363 3.867-1.931 5.243-.832.732-1.809 1.079-2.815 1.118-.293.011-.577.023-.859.023-.388 0-.776-.108-1.06-.39z"/></svg>
+</a>
+
+<script>
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
