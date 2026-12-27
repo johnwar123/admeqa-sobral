@@ -1,0 +1,190 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0a0a;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.radio {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 24px;
+  padding: 40px;
+  width: 360px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  text-align: center;
+  border: 1px solid #2a2a4a;
+}
+
+.logo {
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  color: #e94560;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.now-playing {
+  font-size: 16px;
+  color: #aaa;
+  margin-bottom: 32px;
+  min-height: 24px;
+}
+
+.controls {
+  margin-bottom: 24px;
+}
+
+button {
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 0 6px;
+}
+
+button.play {
+  background: #e94560;
+  color: #fff;
+}
+
+button.play:hover { background: #ff5970; transform: scale(1.05); }
+button.play:active { transform: scale(0.95); }
+
+button.stop {
+  background: #4a4a4a;
+  color: #fff;
+}
+
+button.stop:hover { background: #6a6a6a; transform: scale(1.05); }
+button.stop:active { transform: scale(0.95); }
+button.stop:disabled { background: #2a2a2a; color: #666; cursor: not-allowed; }
+
+.volume {
+  margin-bottom: 24px;
+}
+
+.volume label {
+  display: block;
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.volume input {
+  width: 100%;
+  accent-color: #e94560;
+}
+
+.status {
+  font-size: 13px;
+  color: #666;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #2a2a4a;
+}
+
+.status.online { color: #4ade80; }
+.status.offline { color: #ef4444; }
+
+/* Rádio Online — ADMEQA */
+.radio-section {
+  padding: 60px 20px;
+  background: var(--cinza-claro);
+}
+.radio-player {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--branco);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.radio-logo {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--azul);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.radio-logo span {
+  color: var(--ouro);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.now-playing {
+  font-size: 16px;
+  color: var(--texto-suave);
+  margin-bottom: 28px;
+  min-height: 24px;
+}
+.radio-controls {
+  margin-bottom: 24px;
+}
+.radio-controls button {
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 0 8px;
+}
+.radio-controls button.play {
+  background: var(--azul);
+  color: var(--branco);
+}
+.radio-controls button.play:hover { background: #0d2a5a; }
+.radio-controls button.stop {
+  background: #c44;
+  color: var(--branco);
+}
+.radio-controls button.stop:hover { background: #a33; }
+.radio-controls button.stop:disabled { background: #d1d5db; color: #9ca3af; cursor: not-allowed; }
+.radio-volume {
+  margin-bottom: 24px;
+}
+.radio-volume label {
+  display: block;
+  font-size: 14px;
+  color: var(--texto-suave);
+  margin-bottom: 8px;
+}
+.radio-volume input {
+  width: 100%;
+  accent-color: var(--ouro);
+}
+.radio-status {
+  font-size: 13px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+.radio-status.online { color: #059669; }
+.radio-status.offline { color: #dc2626; }
+
+/* Link rádio na navegação */
+.nav-radio {
+  background: var(--ouro);
+  color: var(--azul-escuro);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-left: 12px;
+}
+.nav-radio:hover { opacity: 0.9; }
+
