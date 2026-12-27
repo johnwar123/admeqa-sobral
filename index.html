@@ -119,6 +119,30 @@
   .dia strong { display: block; font-size: 1.4rem; color: var(--azul); margin-bottom: 4px; }
   .dia span { color: var(--texto-suave); font-size: 0.95rem; }
 
+  /* Agenda */
+  .agenda-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .evento {
+    background: var(--branco);
+    border: 1px solid #e5e7eb;
+    border-left: 5px solid var(--azul);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .evento .data {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .evento .data strong { color: var(--azul); font-size: 1rem; }
+  .evento .data span { color: var(--texto-suave); font-size: 0.9rem; }
+  .evento h3 { color: var(--texto); font-size: 1.1rem; margin-bottom: 6px; }
+  .evento p { color: var(--texto-suave); font-size: 0.9rem; }
+
    /* Endereços */
   .enderecos {
     display: grid;
@@ -189,6 +213,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="#inicio">Início</a>
       <a href="#horarios">Cultos</a>
+      <a href="#agenda">Agenda</a>
       <a href="#enderecos">Endereços</a>
       <a href="https://wa.me/5588994525675" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
@@ -211,6 +236,34 @@
       <div class="dia"><strong>Quarta-feira</strong><span>19h &middot; Oração e Palavra</span></div>
       <div class="dia"><strong>Sexta-feira</strong><span>19h &middot; Culto de Edificação</span></div>
       <div class="dia"><strong>Domingo</strong><span>18h &middot; Culto Principal</span></div>
+    </div>
+  </div>
+</section>
+<section class="section bg-claro" id="agenda">
+  <div class="container">
+    <h2 class="section-title">Agenda Mensal</h2>
+    <p class="section-subtitle">Eventos e cultos deste mês.</p>
+    <div class="agenda-grid">
+      <div class="evento">
+        <div class="data"><strong>Domingo</strong><span>18h</span></div>
+        <h3>Culto Principal</h3>
+        <p>Todas as congregações</p>
+      </div>
+      <div class="evento">
+        <div class="data"><strong>Quarta-feira</strong><span>19h</span></div>
+        <h3>Oração e Palavra</h3>
+        <p>Sede / Unidade Sumaré</p>
+      </div>
+      <div class="evento">
+        <div class="data"><strong>Sexta-feira</strong><span>19h</span></div>
+        <h3>Culto de Edificação</h3>
+        <p>Todas as congregações</p>
+      </div>
+      <div class="evento">
+        <div class="data"><strong>Último Domingo</strong><span>16h</span></div>
+        <h3>Ceia do Senhor</h3>
+        <p>Congregação Gerardo Cristino</p>
+      </div>
     </div>
   </div>
 </section>
